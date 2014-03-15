@@ -22,6 +22,8 @@
  * closing search results
 * Pressing "Alt/Opt+Enter" results with
  * adding a track/album/artist to the playlist
+* Albums and artist search results should be expandable
+* There should be icons (e.g. "+") on the right to tracks/albums and artists to enqueue them to the playlist
 
 ## Settings
 * Cache path
