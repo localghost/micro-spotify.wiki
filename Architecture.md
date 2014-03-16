@@ -1,4 +1,4 @@
 # Threading
 * Main (UI)
 * Audio
-* Networking (libspotify)
+* Networking (libspotify) - multiple?
