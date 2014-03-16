@@ -25,6 +25,9 @@
 * Albums and artist search results should be expandable
 * There should be icons (e.g. "+") on the right to tracks/albums and artists to enqueue them to the playlist
 
+## UX
+* When selected track finishes then the next from the album are played and after albums ends then next albums are played
+
 ## Settings
 * Cache path
 * Show search results as a separate (normal dialog) window
