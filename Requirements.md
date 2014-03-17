@@ -26,12 +26,14 @@
 * There should be icons (e.g. "+") on the right to tracks/albums and artists to enqueue them to the playlist
 
 ## UX
-* When selected track finishes then and no other items are enqueued:
- * and if user enqueued a single track the next ones from the same album are played, up to end of that album
- * and if user enqueued a specific album only that album is played (or next one by production year?)
- * and if user selected an artist the next track from currently played album and then from the next albums are played
+1. When selected track finishes then and no other items are enqueued:
+ 1. and if user enqueued a single track the next ones from the same album are played, up to end of that album
+ 2. and if user enqueued a specific album only that album is played (or next one by production year?)
+ 3. and if user selected an artist the next track from currently played album and then from the next albums are played
+2. If user has earphones plugged in and locks the screen (or screen-saver kicks in) then music should be paused
 
 ## Settings
-* Cache path
-* Show search results as a separate (normal dialog) window
-* Show playlist as a separate (normal dialog) window
+1. Cache path
+2. Show search results as a separate (normal dialog) window
+3. Show playlist as a separate (normal dialog) window
+4. Pause on screen-lock (see UX/2)
