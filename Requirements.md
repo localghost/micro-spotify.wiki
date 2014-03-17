@@ -30,7 +30,7 @@
  1. and if user enqueued a single track the next ones from the same album are played, up to end of that album
  2. and if user enqueued a specific album only that album is played (or next one by production year?)
  3. and if user selected an artist the next track from currently played album and then from the next albums are played
-2. If user has earphones plugged in and locks the screen (or screen-saver kicks in) then music should be paused
+2. If user has earphones plugged in and locks the screen (or screen-saver kicks in) then music should be paused; music should start to play again when user unlocks the screen
 
 ## Settings
 1. Cache path
