@@ -28,7 +28,8 @@
 ## UX
 * When selected track finishes then and no other items are enqueued:
  * and if user enqueued a single track the next ones from the same album are played, up to end of that album
- * and if user selected an album or an artist the next albums of that artist are played
+ * and if user enqueued a specific album only that album is played (or next one by production year?)
+ * and if user selected an artist the next track from currently played album and then from the next albums are played
 
 ## Settings
 * Cache path
