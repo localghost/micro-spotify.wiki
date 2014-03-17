@@ -26,7 +26,9 @@
 * There should be icons (e.g. "+") on the right to tracks/albums and artists to enqueue them to the playlist
 
 ## UX
-* When selected track finishes then the next from the album are played and after albums ends then next albums are played
+* When selected track finishes then and no other items are enqueued:
+ * and if user enqueued a single track the next ones from the same album are played, up to end of that album
+ * and if user selected an album or an artist the next albums of that artist are played
 
 ## Settings
 * Cache path
