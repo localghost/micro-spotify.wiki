@@ -38,3 +38,4 @@
 2. Show search results as a separate (normal dialog) window
 3. Show playlist as a separate (normal dialog) window
 4. Pause on screen-lock (see UX/2)
+5. Setting for UX/3
