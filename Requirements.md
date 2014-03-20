@@ -1,13 +1,13 @@
 # 0.1
 
-## Capabilities
+## Functions
 * On-line mode only
 * Basic functions
- * search (for a track, an album or an artist)
+ * search (for a track, an album, an artist or all - only one search criteria at a search)
  * play (found track, album, artist)
 * One playlist available only (current)
 
-## UI
+# UI
 * Icon on the system task bar
 * Icon expands to a search box (focus on it) and buttons "Settings", "Login/Logout", "Playlist", "Quit" below the search box
 * Typing into the search box automatically creates a scrollable list view with search results
@@ -25,7 +25,7 @@
 * Albums and artist search results should be expandable
 * There should be icons (e.g. "+") on the right to tracks/albums and artists to enqueue them to the playlist
 
-## UX
+# UX
 1. When selected track finishes then and no other items are enqueued:
  1. and if user enqueued a single track the next ones from the same album are played, up to end of that album
  2. and if user enqueued a specific album only that album is played (or next one by production year?)
