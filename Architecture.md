@@ -15,3 +15,4 @@
 * Configuration
 * Search
 * SearchQuery
+* MainLoop (platform specific; used to register sp_session_process_events)
