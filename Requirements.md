@@ -7,6 +7,13 @@
  * play (found track, album, artist)
 * One playlist available only (current)
 
+## Settings
+1. Cache path
+2. Show search results as a separate (normal dialog) window
+3. Show playlist as a separate (normal dialog) window
+4. Pause on screen-lock (see UX/2)
+5. Setting for UX/3
+
 # UI
 * Icon on the system task bar
 * Icon expands to a search box (focus on it) and buttons "Settings", "Login/Logout", "Playlist", "Quit" below the search box
@@ -32,10 +39,3 @@
  3. and if user selected an artist the next track from currently played album and then from the next albums are played
 2. If user has earphones plugged in and locks the screen (or screen-saver kicks in) then music should be paused; music should start to play again when user unlocks the screen
 3. Balloon tip when new track starts (?)
-
-## Settings
-1. Cache path
-2. Show search results as a separate (normal dialog) window
-3. Show playlist as a separate (normal dialog) window
-4. Pause on screen-lock (see UX/2)
-5. Setting for UX/3
