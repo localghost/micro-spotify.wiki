@@ -12,3 +12,5 @@
 # Classes
 * Session
 * Configuration
+* Search
+* SearchQuery
