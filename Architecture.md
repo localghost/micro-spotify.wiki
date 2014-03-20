@@ -6,7 +6,7 @@
 # Components
 * UI (platform specific)
 * Configuration
- * Parser (use INI format and some open source library to parse it)
+ * Parser (use INI format and boost property tree library)
 * Search engine
 * Audio system (audio playing subsystem will be platform specific)
 
