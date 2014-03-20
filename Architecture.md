@@ -6,4 +6,4 @@
 # Components
 * Configuration
 * Search engine
-* Audio system
+* Audio system (audio playing subsystem will be platform specific)
