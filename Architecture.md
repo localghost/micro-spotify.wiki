@@ -17,3 +17,15 @@
 * Search
 * SearchQuery
 * MainLoop (platform specific; used to register sp_session_process_events)
+
+# Things to reconsider
+
+## Configuration
+
+### load/save
+Currently configuration management is not very flexible. Load/save API is coupled with what properties configuration object stores. Thus, if a second configuration object would be needed it would need to contain its own load/save API crafted specifically for it needs. In that case it would be a good idea to decouple load/save API from a configuration object. This, however, would require for the configuration object to be a mapping container (simple solution) or it would have to provide serializing/deserializing API.
+
+### external updates
+configuration_manager could also watch for external changes in configuration file and
+either update configuration in run-time or if that is not possible forward notification
+to the user with suggestion to restart the application
