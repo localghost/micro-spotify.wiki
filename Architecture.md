@@ -5,11 +5,12 @@
 
 ## Q&A
 
-### Should each thread contain a private message loop?
-
-### Should session management be on a separate thread?
-
-### Are session callbacks run on a main thread (in particular, are they run on the thread they were registered at)?
+* Should each thread contain a private message loop?  
+ TBD
+* Should session management be on a separate thread?  
+ TBD
+* Are session callbacks run on a main thread (in particular, are they run on the thread they were registered at)?  
+ needs checking
 
 # Components
 * UI (platform specific)
