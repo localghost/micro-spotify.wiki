@@ -11,7 +11,7 @@
 * Audio system (audio playing subsystem will be platform specific)
 
 # Classes
-* Session
+* Session (split it into sub-interfaces? hardly possible!)
 * Configuration
  * ConfigurationItem (observable)
 * Search
