@@ -17,15 +17,11 @@
 * Configuration
  * Parser (use INI format and boost property tree library)
 * Search engine
+ * Search
+ * SearchQuery
 * Audio system (audio playing subsystem will be platform specific)
-
-# Classes
-* Session (split it into sub-interfaces? hardly possible!)
-* Configuration
- * ConfigurationItem (observable)
-* Search
-* SearchQuery
 * MainLoop (platform specific; used to register sp_session_process_events)
+* Session (split it into sub-interfaces? hardly possible!)
 
 # Things to reconsider
 
