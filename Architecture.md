@@ -3,6 +3,14 @@
 * Audio
 * Networking (libspotify) - multiple?
 
+## Q&A
+
+### Should each thread contain a private message loop?
+
+### Should session management be on a separate thread?
+
+### Are session callbacks run on a main thread (in particular, are they run on the thread they were registered at)?
+
 # Components
 * UI (platform specific)
 * Configuration
