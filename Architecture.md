@@ -32,3 +32,14 @@ Currently configuration management is not very flexible. Load/save API is couple
 
 ### external updates
 Configuration Manager could additionally watch for external changes in the configuration file (edited by user via an external editor) and either trigger configuration update in run-time or if necessary forward notification to the user with suggestion to restart the application.
+
+## Session
+
+### Music delivery
+Preallocate some memory for buffering
+
+1. Allocate a buffer (pool?) for delivered frames
+1. music_delivery fills a buffer if it is unused (up to the size of the buffer), if not 0 is returned so that libspotify resends the frames
+1. music_delivery calls on_frame_delivered (on engine thread)
+1. on_frame_delivered launches all the signals
+1. on_frame_delivered marks the buffer as unused
