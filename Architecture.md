@@ -43,3 +43,14 @@ Preallocate some memory for buffering
 1. music_delivery calls on_frame_delivered (on engine thread)
 1. on_frame_delivered launches all the signals
 1. on_frame_delivered marks the buffer as unused
+
+## Base
+
+### Message loop
+Should _active__ flag be set not only via a task but explicitly in the _stop()_ method as well?
+
+**Pros**
+* If there are many tasks in the queue loop would have to execute all of them before processing the one that sets the _active__ flag but this way loop can finish on the next iteration (but is it a good approach?)
+
+**Cons**
+* It has to be atomic
