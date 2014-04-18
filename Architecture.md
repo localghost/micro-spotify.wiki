@@ -33,6 +33,9 @@ Currently configuration management is not very flexible. Load/save API is couple
 ### external updates
 Configuration Manager could additionally watch for external changes in the configuration file (edited by user via an external editor) and either trigger configuration update in run-time or if necessary forward notification to the user with suggestion to restart the application.
 
+### life expectancy
+This component should outlive all others.
+
 ## Session
 
 ### Music delivery
