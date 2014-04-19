@@ -59,3 +59,11 @@ Should _active__ flag be set not only via a task but explicitly in the _stop()_ 
 * It has to be atomic
 
 If it is decided that _active__ should be set in _stop()_ as well then queue would have to be cleared so that on next call to _start()_, though not a common use case, old tasks are not restored (don't I want that?). This would have to be done probably in the _start()_ method since it can't be done in _stop()_ (since quit task is queued there).
+
+### Thread
+
+#### Queue a task to a not running thread?
+Possible solutions for adding tasks to a not running thread:
+* Add a task so that it is executed whenever the thread is started
+* Change the function's signature to return bool(false) and do not add task to the queue
+* Assert (or throw exception) when thread is not running
