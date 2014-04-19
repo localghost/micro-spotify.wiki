@@ -67,3 +67,7 @@ Possible solutions for adding tasks to a not running thread:
 * Add a task so that it is executed whenever the thread is started
 * Change the function's signature to return bool(false) and do not add task to the queue
 * Assert (or throw exception) when thread is not running
+
+#### Waitable tasks (needed?)
+Possible solutions:
+* Implement task in terms of std::packaged_task or use std::promise and return std::future
