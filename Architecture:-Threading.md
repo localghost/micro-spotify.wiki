@@ -9,7 +9,7 @@ Possible solutions:
 * Implement task in terms of std::packaged_task or use std::promise, and return std::future
 
 # Chaining multiple tasks
-// TBD
+_TBD_
 
 # Things to reconsider
 
