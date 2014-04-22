@@ -1,0 +1,20 @@
+# Use cases
+* Fire a single, independent piece of code (single task)
+* Fire a single task with a single reply
+* Fire a single task and wait for reply (see Waitable tasks)
+* Chain multiple tasks, in specific order (see Chaining multiple tasks)
+
+# Waitable tasks
+Possible solutions:
+* Implement task in terms of std::packaged_task or use std::promise, and return std::future
+
+# Chaining multiple tasks
+// TBD
+
+# Things to reconsider
+
+## Queue a task to a not running thread?
+Possible solutions for adding tasks to a not running thread:
+* Add a task so that it is executed whenever the thread is started
+* Change the function's signature to return bool(false) and do not add task to the queue
+* Assert (or throw exception) when thread is not running
