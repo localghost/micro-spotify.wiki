@@ -1,8 +1,8 @@
 # Use cases
 * Fire a single, independent piece of code (single task)
-* Fire a single task with a single reply
-* Fire a single task and wait for reply (see Waitable tasks)
-* Chain multiple tasks, in specific order (see Chaining multiple tasks)
+* Fire a single task with a single reply executed asynchronously
+* Fire a single task and wait for reply (see [Waitable tasks](#waitable-tasks))
+* Chain multiple tasks, in specific order (see [Chaining multiple tasks](chaining-multiple-tasks))
 
 # Waitable tasks
 Possible solutions:
