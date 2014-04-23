@@ -18,3 +18,6 @@ Possible solutions for adding tasks to a not running thread:
 * Add a task so that it is executed whenever the thread is started
 * Change the function's signature to return bool(false) and do not add task to the queue
 * Assert (or throw exception) when thread is not running
+
+## How to return result from a task?
+_TBD_
