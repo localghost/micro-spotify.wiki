@@ -8,6 +8,8 @@
 Possible solutions:
 * Implement task in terms of std::packaged_task or use std::promise, and return std::future
 
+This might require redesigning `task`/`callable` because result type must be know at the moment of queueing the task but currently it is lost right after `callable` object is created. 
+
 # Chaining multiple tasks
 _TBD_
 
