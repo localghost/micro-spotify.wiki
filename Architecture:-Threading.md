@@ -15,7 +15,7 @@ This might require redesigning `task`/`callable` because result type must be kno
 _TBD_
 
 # Timed tasks
-* Tasks that should be executed no sooner than specified amount of time units
+Tasks that should be executed no sooner than specified amount of time units
 
 # Things to reconsider
 
