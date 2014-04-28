@@ -3,6 +3,7 @@
 * Fire a single task with a single reply executed asynchronously
 * Fire a single task and wait for reply (see [Waitable tasks](#waitable-tasks))
 * Chain multiple tasks, in specific order (see [Chaining multiple tasks](#chaining-multiple-tasks))
+* Fire a timed task (see [Timed tasks](#timed-tasks))
 
 # Waitable tasks
 Possible solutions:
@@ -12,6 +13,9 @@ This might require redesigning `task`/`callable` because result type must be kno
 
 # Chaining multiple tasks
 _TBD_
+
+# Timed tasks
+* Tasks that should be executed no sooner than specified amount of time units
 
 # Things to reconsider
 
