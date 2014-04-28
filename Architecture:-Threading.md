@@ -16,7 +16,7 @@ _TBD_
 
 # Timed tasks
 Tasks that should be executed no sooner than specified amount of time units
-* Use std::priority_queue<> adaptor to store timed events
+* Use [`std::priority_queue<>`](http://www.cplusplus.com/reference/queue/priority_queue/) adaptor to store timed events
 
 # Things to reconsider
 
