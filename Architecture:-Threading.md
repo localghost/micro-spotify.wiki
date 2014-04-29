@@ -18,6 +18,11 @@ _TBD_
 Tasks that should be executed no sooner than specified amount of time units
 * Use [`std::priority_queue<>`](http://www.cplusplus.com/reference/queue/priority_queue/) adaptor to store timed events
 
+Q&A:
+* Should all events go via priority_queue or a there should be two queues one for timed and one for regular events? Would such approach be faster?
+
+ Regular queue could be lock-free but I don't think that priority_queue could be. However, probably some synchronization will be required any-way, either in the queue itself or on some higher level.
+
 # Things to reconsider
 
 ## Queue a task to a not running thread?
