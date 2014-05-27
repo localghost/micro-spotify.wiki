@@ -1,4 +1,4 @@
-###### Adding task to not running message loop
+##### Adding task to not running message loop
 What should happen if a task is added to a not running message loop?
 * Assertion should be raised
 * Exception should be thrown
