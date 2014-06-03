@@ -8,9 +8,9 @@
 * Should each thread contain a private message loop?  
  TBD
 * Should session management be on a separate thread?  
- TBD
+ Yes, see [here](https://github.com/localghost/micro-spotify/wiki/Architecture:-Threading#list-of-global-threads)
 * Are session callbacks run on a main thread (in particular, are they run on the thread they were registered at)?  
- needs checking
+ Requires checking
 
 # Components
 * UI (platform specific)
