@@ -17,6 +17,9 @@ See
 * [MSDN](http://msdn.microsoft.com/en-us/library/vstudio/system.threading.tasks.task(v=vs.110).aspx)
 * [TBB](https://software.intel.com/en-us/node/506306)
 
+## Task handle
+Add a method that would return a copyable handle to a task through which the task could be cancelled (and more?). It should probably store a sort of a weak reference to the task so that it would not sustain the life of a task and which would know (thread-safely) whether or not task object has been destroyed or not.
+
 # Chaining multiple tasks
 _TBD_
 
