@@ -4,12 +4,18 @@
 * Fire a single task and wait for reply (see [Waitable tasks](#waitable-tasks))
 * Chain multiple tasks, in specific order (see [Chaining multiple tasks](#chaining-multiple-tasks))
 * Fire a timed task (see [Timed tasks](#timed-tasks))
+* Cancel a task (see [Cancellable tasks](#cancellable-tasks))
 
 # Waitable tasks
 Possible solutions:
 * Implement task in terms of std::packaged_task or use std::promise, and return std::future
 
-This might require redesigning `task`/`callable` because result type must be know at the moment of queueing the task but currently it is lost right after `callable` object is created. 
+This might require redesigning `task`/`callable` because result type must be know at the moment of queueing the task but currently it is lost right after `callable` object is created.
+
+# Cancellable tasks
+See
+* [MSDN](http://msdn.microsoft.com/en-us/library/vstudio/system.threading.tasks.task(v=vs.110).aspx)
+* [TBB](https://software.intel.com/en-us/node/506306)
 
 # Chaining multiple tasks
 _TBD_
