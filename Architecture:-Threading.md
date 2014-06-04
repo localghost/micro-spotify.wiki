@@ -28,7 +28,7 @@ It might be convenient if the `cancel()` method returned information whether can
 
 Main **disadvantage** is that it may make task internals more complex.
 
-See (task status)[#task-status]
+See [task status](#task-status).
 
 ## task status
 
