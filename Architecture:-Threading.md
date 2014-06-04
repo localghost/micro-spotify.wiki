@@ -44,6 +44,8 @@ _TBD_
 Tasks that should be executed no sooner than specified amount of time units
 * Use [`std::priority_queue<>`](http://www.cplusplus.com/reference/queue/priority_queue/) adaptor to store timed events
 
+ **Issue** `std::priority_queue` does not work well with movable types; will probably have to build a custom priority queue using `std::vector` and `std::{make|pop|push}_heap` algorithms
+
 Q&A:
 * Should all events go via priority_queue or a there should be two queues one for timed and one for regular events? Would such approach be faster?
 
