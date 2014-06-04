@@ -28,6 +28,8 @@ It might be convenient if the `cancel()` method returned information whether can
 
 Main **disadvantage** is that it may make task internals more complex.
 
+See (task status)[#task-status]
+
 ## task status
 
 Task's shared state should contain information about task's current status, i.e. whether it was started, cancelled, finished and so on. This should be an atomic and it should be updated using `compare_and_exchange_strong()` API. This should solve the problem with returning whether task was successfully canceled or not from the `cancel()` API.
