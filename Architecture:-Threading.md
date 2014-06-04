@@ -8,9 +8,12 @@
 
 # Waitable tasks
 Possible solutions:
+
 * Implement task in terms of std::packaged_task or use std::promise, and return std::future
 
-This might require redesigning `task`/`callable` because result type must be know at the moment of queueing the task but currently it is lost right after `callable` object is created.
+ This might entail redesign of the `task`/`callable` because result type must be known at the moment of queueing the task but currently it is lost right after `callable` object is created. On the other hand, if this is only to provide the wait feature, the result type might be always set to `void`, though user would pay for something she does not use.
+
+* Use `std::condition_variable` internally
 
 # Cancellable tasks
 See
