@@ -20,7 +20,7 @@ See
 ## Task handle
 ~~Add a method that would return a copyable handle to a task through which the task could be cancelled (and more?). It should probably store a sort of a weak reference to the task so that it would not sustain the life of a task and which would know (thread-safely) whether or not task object has been destroyed or not.~~
 
-Task and task handle should have reference to common task state which should store such information whether task cancellation was requested or the task has started, etc.
+Task and task handle should have reference to common task state which should store information such as: whether task cancellation was requested or the task has started, etc.
 
 ## `cancel()` returning `bool`
 
