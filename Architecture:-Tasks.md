@@ -61,4 +61,5 @@ Possible solutions for adding tasks to a not running thread:
 * Throw exception if thread is not running
 
 ## How to return result from a task?
-_TBD_
+
+This would have to be done via a `std::future` like component. However, such type would have to be templated on the result type and as such would be impossible to store in `message_loop` unless it would also be a template. But, following Microsoft approach, there could be two classes: a regular one `task` and a template class `task<>` with the latter inheriting from the former.
