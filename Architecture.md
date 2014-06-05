@@ -53,7 +53,7 @@ Preallocate some memory for buffering
 Should _active__ flag be set not only via a task but explicitly in the _stop()_ method as well?
 
 **Pros**
-* If there are many tasks in the queue loop would have to execute all of the non-timed tasks before processing the one that sets the _active__ flag but this way loop can finish on the next iteration (but is it a good approach?)
+* If there are many tasks in the queue all of the non-timed tasks would have to be executed before the one that sets the _active__ flag but this way loop can finish at the next iteration (but is it a good approach?)
 
 **Cons**
 * It has to be atomic
