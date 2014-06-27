@@ -19,7 +19,7 @@ Possible solutions for adding tasks to a not running thread:
 * Throw exception if thread is not running
 
 ## Start/stop thread
-Currently, a thread can be stopped and re-started. However, the restart causes a new platform thread (`std::thread`) to be created. This is a common approach AFAIK but if there are tasks left not executed before the task is stopped then on a restart they will most probably be run but on a different thread in such case. Reconsider whether this is a valid approach - client developer might expect that if she put tasks on a specific thread then that's where they are gonna be executed.
+Currently, a thread can be stopped and re-started. However, the restart causes a new platform thread (`std::thread`) to be created. This is a common approach AFAIK but if there are tasks left not executed before the thread is stopped then on a restart they will be run but on a different thread! Reconsider whether this is a valid approach - client developer might expect that if she put tasks on a specific thread then that's where they are gonna be executed.
 Suggested solutions:
 * clear the message loop on stop or before re-starting (add appropriate API in `base::message_loop`)
 * ...
