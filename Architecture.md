@@ -15,7 +15,7 @@
 # Components
 * UI (platform specific)
 * Configuration
- * Parser (use INI format and boost property tree library)
+ * Parser (use INI format and boost [property tree library](http://www.boost.org/doc/libs/1_55_0/doc/html/property_tree.html))
 * Search engine
  * Search
  * SearchQuery
