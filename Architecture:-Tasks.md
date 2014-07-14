@@ -21,9 +21,13 @@ See
 * [TBB](https://software.intel.com/en-us/node/506306)
 
 ## Task handle
-~~Add a method that would return a copyable handle to a task through which the task could be cancelled (and more?). It should probably store a sort of a weak reference to the task so that it would not sustain the life of a task and which would know (thread-safely) whether or not task object has been destroyed or not.~~
-
 Task and task handle should have reference to common task state which should store information such as: whether task cancellation was requested or the task has started, etc.
+
+### `get_handle()` constness
+Should the method be const? This requires for `handle_acquired` flag to be marked as mutable.
+
+### `handle_acquired`
+Indicates whether a `task_handle` was acquired for the task. It prevents, in cases where it was not, creation of `task_error` exception object. This is a sort of optimisation but its **gain** was **not verified**. Such optimisation is not mention in the standard but e.g. libcxx implements it (see `promise` destructor).
 
 ## `cancel()` returning `bool`
 
