@@ -57,4 +57,10 @@ Q&A:
 
 ## Cancelled tasks sustain shared state
 
-To throw `cancelled` exception, shared state has to be valid each time user calls `get()` on a task handle. But this prolongs the life of the shared state which, in normal case, is removed after the first call to `get()`. What should/can be done with this?
+To throw `cancelled` exception, shared state has to be valid each time user calls `get()` on a task handle. But this would prolong the life of the shared state which, in normal case, is removed after the first call to `get()`. What should/can be done with this?
+
+To introduce this swap (in `base::task_handle`) registration of deleting the shared state with throwing cancelled exception.
+
+## Task scheduler
+
+Many of the API calls could be done asynchronously on any thread which should improve responsiveness of some components. This could be achieved with a task scheduler that would spread tasks on a pool of worker threads.
