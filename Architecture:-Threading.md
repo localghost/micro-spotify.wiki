@@ -27,3 +27,13 @@ Suggested solutions:
 
 ## Thread ID
 It would be convenient to have API that would return a unique ID for a thread. It could be the same ID as the ID of the underlying `std::thread` object, however, when user re-starts the thread a new `std::thread` object is created with a new ID but the `base::thread` object, from the user perspective, is still the same object so its ID should not change, right?
+
+# On threads and tasks
+
+## lock-free queue
+
+Currently, message loop is built on top of a lock-based priority queue. It might worth to check how lock-free/wait-free priority queue could be implemented (if at all) and estimate whether cost of implementing and maintaining it would be less then the gain of using it.
+
+## Synchronisation vs. single thread
+
+Many of the components have to use synchronisation primitives to protect their internal state due to the fact that their API may be called from different threads. This may lead to many hard to detect errors (in particular deadlocks). Solution to this might be for each component to have a private thread to which all the API calls would be directed to behind the scenes. Component's internal state would be referenced only from within this one private thread making explicit synchronisation needless. However, such thread might become a bottleneck since all the API calls would become single-threaded making impossible to increase synchronisation granularity.
