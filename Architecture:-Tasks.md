@@ -61,6 +61,8 @@ To throw `cancelled` exception, shared state has to be valid each time user call
 
 To introduce this swap (in `base::task_handle`) registration of deleting the shared state with throwing cancelled exception.
 
+**Currently, cancelled exception is thrown only at first call to `base::task_handle::get()`. All consecutive calls result in no state exception.**
+
 ## Task scheduler
 
 Many of the API calls could be done asynchronously on any thread which should improve responsiveness of some components. This could be achieved with a task scheduler that would spread tasks on a pool of worker threads.
