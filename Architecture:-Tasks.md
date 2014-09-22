@@ -66,3 +66,7 @@ To introduce this swap (in `base::task_handle`) registration of deleting the sha
 ## Task scheduler
 
 Many of the API calls could be done asynchronously on any thread which should improve responsiveness of some components. This could be achieved with a task scheduler that would spread tasks on a pool of worker threads.
+
+## Single-threaded tasks
+
+Some tasks are created, executed and cancelled on the same thread. For such tasks, there is no need for synchronisation. Removing it could improve performance.
