@@ -8,6 +8,13 @@ There will probably be a couple of threads that would be accessed by different c
 
 ## List of global threads:
 * spotify_thread : all the libspotify API calls should be done through this thread
+* main_thread : UI should run on this thread (this requires creating message loop that would also run on GLib/Mac UI loop, etc.)
+
+# Callbacks on main thread
+
+Callbacks should not run on the spotify_thread, since client might want to call other API that behind the scenes uses spotify_thread synchronously (e.g. in the search completed callback client will probably invoke API of search response which internally calls some spotify API synchronously). Thus, all callbacks will be invoked on the main thread. As for now (see next paragraph) this is the most logical choice since most probably receiver objects will be created on the main thread.
+
+However, when task scheduler is implemented this could be changed so that callbacks are run on an arbitrary worker thread.
 
 # Things to reconsider
 
