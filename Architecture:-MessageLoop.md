@@ -2,7 +2,7 @@
 
 Task processing mechanism should be able to run, not only on the `message_loop` from `base::` but also on other kinds of message loops as well, e.g. GLib (for Linux), Mac OS UI loop, etc.
 
-# Design choices
+# Choices
 
 ##### Adding task to a not running message loop
 What should happen if a task is added to a not running message loop?
