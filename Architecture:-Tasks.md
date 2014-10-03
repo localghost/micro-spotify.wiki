@@ -35,7 +35,7 @@ See [task status](#task-status).
 
 Task's shared state should contain information about task's current status, i.e. whether it was started, cancelled, finished and so on. This should be an atomic and it should be updated using `compare_and_exchange_strong()` API. This should solve the problem with returning whether task was successfully canceled or not from the `cancel()` API.
 
-## cancelling all related tasks
+## cancellation token
 
 All the related tasks share a cancellation token which on cancel should stop all the not yet executed tasks from being executed and synchronise with the already running tasks.
 The easiest way would be to pass to cancellation token the task object and on cancel acquire handle for that task and try to cancel or wait for it via a handle. But, what if client already acquire the handle? Should it be assumed that client either uses the handle explicitly or uses cancellation token, i.e. he can't use both features at the same time? 
