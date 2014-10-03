@@ -14,7 +14,7 @@ There will probably be a couple of threads that would be accessed by different c
 
 Callbacks should not run on the spotify_thread, since client might want to call other API that behind the scenes uses spotify_thread synchronously (e.g. in the search completed callback client will probably invoke API of search response which internally calls some spotify API synchronously). Thus, all callbacks will be invoked on the main thread. As for now (see next paragraph) this is the most logical choice since most probably receiver objects will be created on the main thread.
 
-However, when task scheduler is implemented this could be changed so that callbacks are run on an arbitrary worker thread.
+However, when task scheduler is implemented this could be changed so that callbacks are run on an arbitrary worker thread. Otherwise, main thread could become a bottleneck and it has to be very responsive since most probably it will be extensively used by a UI FW.
 
 **Currently, (until main thread is not implemented) all callbacks will be invoked on the `helper_thread`.**
 
