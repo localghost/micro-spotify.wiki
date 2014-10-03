@@ -16,7 +16,7 @@ Callbacks should not run on the spotify_thread, since client might want to call 
 
 However, when task scheduler is implemented this could be changed so that callbacks are run on an arbitrary worker thread. Otherwise, main thread could become a bottleneck and it has to be very responsive since most probably it will be extensively used by a UI FW.
 
-**Currently, (until main thread is not implemented) all callbacks will be invoked on the internal thread of the object that owns the signals (this will allow to easily cancel launching of the callbacks in dtor). Until, [cancellation tokens](https://github.com/localghost/micro-spotify/wiki/Architecture:-Tasks#cancellation-token) are introduced**
+<u>Currently, (until main thread is not implemented) all callbacks will be invoked on the internal thread of the object that owns the signals (this will allow to easily cancel launching of the callbacks in dtor). Until, [cancellation tokens](https://github.com/localghost/micro-spotify/wiki/Architecture:-Tasks#cancellation-token) are introduced.</u>
 
 # Things to reconsider
 
