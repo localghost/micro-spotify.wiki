@@ -16,6 +16,8 @@ Callbacks should not run on the spotify_thread, since client might want to call 
 
 However, when task scheduler is implemented this could be changed so that callbacks are run on an arbitrary worker thread.
 
+**Currently, (until main thread is not implemented) all callbacks will be invoked on the `helper_thread`.**
+
 # Things to reconsider
 
 ## Queue a task to a not running thread?
