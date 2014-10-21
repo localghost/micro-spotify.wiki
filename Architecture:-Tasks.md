@@ -76,10 +76,6 @@ _This feature has been fully implemented._
 
 # Things to reconsider
 
-<del>## How to return result from a task?</del>
-
-<del>This would have to be done via a `std::future` like component. However, such type would have to be templated on the result type and as such would be impossible to store in `message_loop` unless it would also be a template. But, following Microsoft approach, there could be two classes: a regular one `task` and a template class `task<>` with the latter inheriting from the former.</del>
-
 ## Cancelled tasks sustain shared state
 
 To throw `cancelled` exception, shared state has to be valid each time user calls `get()` on a task handle. But this would prolong the life of the shared state which, in normal case, is removed after the first call to `get()`. What should/can be done with this?
