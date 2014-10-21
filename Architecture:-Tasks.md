@@ -46,7 +46,22 @@ The easiest way would be to pass to cancellation token the task object and on ca
   * They should inherit the cancellation token of the parent task, but how to implement this.
 
 # Chaining multiple tasks
-_TBD_
+
+* Use task continuation, preferably by adding `then()` API to the `task` class or `task_handle` class (which one is better?)
+
+Possible approaches:
+* `then()` returns task object
+  In such case `task` should be re-written so that it is only a proxy API to the internal task state (not   shared state) stored as a pointer (probably via `std::shared_ptr`).
+* `then()` returns reference to the continuation task stored inside
+  Add component (not a template!) that would be able to store the task and on setting the task it would return reference to the task object.
+  But what if someone moves that task out of the continuation object?
+* `then()` returns pointer to the task
+  To keep the API consistent tasks should be passed via pointers (exactly what I did not wanted).
+* `then()` is `task_handle` API
+  Somehow less convenient. Might require additional synchronisation. Continuations could be set after the task has completed so (probably) `task_handle` should be responsible for posting the continuation to the message loop but that gives rise to a set of new problems, e.g. which message loop? `task_handle` would have to be coupled with `message_loop`, etc...
+
+Things to re-consider:
+* What if user passes task and its continuation manually on different threads?
 
 # Timed tasks
 Tasks that should be executed no sooner than specified amount of time units
