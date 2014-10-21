@@ -49,11 +49,11 @@ The easiest way would be to pass to cancellation token the task object and on ca
 ## Possible approaches:
 * `then()` returns task object
 
-  In such case `task` should be re-written so that it is only a proxy API to the internal task state (not   shared state) stored as a pointer (probably via `std::shared_ptr`).
+  In such case `task` should be re-written so that it is only a proxy API to the internal task state (not   shared state) created on the heap and shared among task instances as a `std::shared_ptr`. This would allow for `task` to be copyable (in fact, it would even be required).
 
 * `then()` returns reference to the continuation task stored inside
 
-  Add component (not a template!) that would be able to store the task and on setting the task it would return reference to the task object. But what if someone moves that task out of the continuation object?
+  Add component (similar to `callable`) that would be able to store the task. Additionally, on setting the task it would return reference to the that task. But what if someone moves that task out of the continuation object?
 
 * `then()` returns pointer to the task
 
