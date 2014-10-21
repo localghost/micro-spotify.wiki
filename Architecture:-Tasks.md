@@ -45,7 +45,10 @@ The easiest way would be to pass to cancellation token the task object and on ca
 # Chaining multiple tasks
 
 * Use task continuation, preferably by adding `then()` API to the `task` class or `task_handle` class (which one is better?)
+
 * continuations should not be invoked directly, they should go through message loop, otherwise a long continuation chain might cause starvation of other (unrelated) tasks
+
+ With current design, `message_loop` is not able to retrieve continuation from the task, so it can't enqueue it.
 
 ## Possible approaches:
 * `then()` returns task object
