@@ -45,6 +45,7 @@ The easiest way would be to pass to cancellation token the task object and on ca
 # Chaining multiple tasks
 
 * Use task continuation, preferably by adding `then()` API to the `task` class or `task_handle` class (which one is better?)
+* continuations should not be invoked directly, they should go through message loop, otherwise a long continuation chain might cause starvation of other (unrelated) tasks
 
 ## Possible approaches:
 * `then()` returns task object
@@ -53,7 +54,7 @@ The easiest way would be to pass to cancellation token the task object and on ca
 
 * `then()` returns reference to the continuation task stored inside
 
-  Add component (similar to `callable`) that would be able to store the task. Additionally, on setting the task it would return reference to the that task. But what if someone moves that task out of the continuation object?
+  Add component (similar to `callable`) that would be able to store the task. Additionally, on setting the task it should return reference to that task. But what if someone moves that task out of the continuation object?
 
 * `then()` returns pointer to the task
 
