@@ -64,10 +64,10 @@ Possible approaches:
 
 * `then()` is `task_handle` API
 
-  Somehow less convenient. Might require additional synchronisation. Continuations could be set after the task has completed so (probably) `task_handle` should be responsible for posting the continuation to the message loop but that gives rise to a set of new problems, e.g. which message loop? `task_handle` would have to be coupled with `message_loop`, etc...
+  Somehow less convenient. Might require additional synchronisation. Continuations could be set after the task has completed so (probably) `task_handle` should be responsible for posting the continuation to the message loop but that gives rise to a set of new problems, e.g. which message loop? `task_handle` would have to be coupled with `message_loop`, etc.
 
-Things to re-consider:
-* What if user passes task and its continuation manually on different threads?
+## Things to re-consider:
+* What if user passes task and its continuation manually to different threads?
 
 # Timed tasks
 Tasks that should be executed no sooner than specified amount of time units
