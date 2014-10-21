@@ -49,7 +49,7 @@ The easiest way would be to pass to cancellation token the task object and on ca
 
 * Use task continuation, preferably by adding `then()` API to the `task` class or `task_handle` class (which one is better?)
 
-Possible approaches:
+## Possible approaches:
 * `then()` returns task object
 
   In such case `task` should be re-written so that it is only a proxy API to the internal task state (not   shared state) stored as a pointer (probably via `std::shared_ptr`).
