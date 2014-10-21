@@ -66,7 +66,7 @@ The easiest way would be to pass to cancellation token the task object and on ca
 
   Somehow less convenient. Might require additional synchronisation. Continuations could be set after the task has completed so (probably) `task_handle` should be responsible for posting the continuation to the message loop but that gives rise to a set of new problems, e.g. which message loop? `task_handle` would have to be coupled with `message_loop`, etc.
 
-## Things to re-consider:
+## Things to reconsider
 * What if user passes task and its continuation manually to different threads?
 
 # Timed tasks
