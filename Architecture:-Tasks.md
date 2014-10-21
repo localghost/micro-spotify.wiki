@@ -70,15 +70,9 @@ The easiest way would be to pass to cancellation token the task object and on ca
 * What if user passes task and its continuation manually to different threads?
 
 # Timed tasks
-Tasks that should be executed no sooner than specified amount of time units
-* Use [`std::priority_queue<>`](http://www.cplusplus.com/reference/queue/priority_queue/) adaptor to store timed events
+Tasks that should be executed no sooner than specified amount of time units.
 
- **Issue #21** `std::priority_queue` does not work well with movable types; will probably have to build a custom priority queue using `std::vector` and `std::{make|pop|push}_heap` algorithms.
-
-Q&A:
-* Should all events go via priority_queue or a there should be two queues one for timed and one for regular events? Would such approach be faster?
-
- Regular queue could be lock-free but I don't think that priority_queue could be. However, probably some synchronization will be required any-way, either in the queue itself or on some higher level.
+_This feature has been fully implemented._
 
 # Things to reconsider
 
