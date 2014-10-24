@@ -90,3 +90,7 @@ Many of the API calls could be done asynchronously on any thread which should im
 ## Single-threaded tasks
 
 Some tasks are created, executed and cancelled on the same thread. For such tasks, there is no need for synchronisation. Removing it could improve performance.
+
+## Boost.Asio
+
+Check if part of the features could be implemented with Boost.Asio (this could simplify part of the code related to task management).
