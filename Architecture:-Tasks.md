@@ -94,3 +94,8 @@ Some tasks are created, executed and cancelled on the same thread. For such task
 ## Boost.Asio
 
 Check if part of the features could be implemented with Boost.Asio (this could simplify part of the code related to task management).
+
+## lock-free non-priority queue
+
+Most of the tasks are not timed tasks, i.e. they are not post with a *delay* value set. So the majority of tasks don't need to be enqueued on priority queues.
+Thus the task scheduler could dispatch non-timed tasks to non-priority queues and timed tasks to worker threads that operate on priority queues. This would allow to utilise lock-free queues (see e.g. [Boost.Lockfree](http://www.boost.org/doc/libs/1_57_0/doc/html/lockfree.html)) as task queues for non-timed tasks (I am not aware of a implementation of lock-free priority queue).
