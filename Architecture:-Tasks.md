@@ -100,3 +100,10 @@ Check if part of the features could be implemented with Boost.Asio (this could s
 Most of the tasks are not timed tasks, i.e. they are not post with a *delay* value set. So the majority of tasks don't need to be enqueued on priority queues.
 
 Thus the task scheduler could dispatch non-timed tasks to non-priority queues and timed tasks to worker threads that operate on priority queues. This would allow to utilise lock-free queues (see e.g. [Boost.Lockfree](http://www.boost.org/doc/libs/1_57_0/doc/html/lockfree.html)) as task queues for non-timed tasks (I am not aware of a implementation of lock-free priority queue).
+
+However, whether or not lock-free queues speed anything up that would have to be measured. Most probably that would be application-specific. So maybe the decision should be left to the users who first should benchmark their application with and without lock-free data structures and then decide which one should they use.
+
+## benchmark
+
+A simple benchmark framework should be implemented (or "borrowed" from some other project). What should be benchmarked:
+* compare usage of a simple type erased callable to `std::function` (btw. there was some implementation of similar component that claimed to be faster than `std::function`, check this)
