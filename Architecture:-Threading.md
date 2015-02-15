@@ -39,7 +39,8 @@ It would be convenient to have API that would return a unique ID for a thread. I
 
 ## Interrupt-able threads
 
-Introduce interruption points into the `base::thread`.
+Introduce interruption points into the `base::thread`. Maybe I should use `boost::thread` instead of the `std::thread`. I would get interruption points almost for free (but then I would need to use all the synchronization primitives from boost as well - some of them, e.g. `boost::condition_variable` are implicit interruption points).
+This seems to have low priority.
 
 # On threads and tasks
 
