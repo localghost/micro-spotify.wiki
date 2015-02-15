@@ -37,6 +37,10 @@ Suggested solutions:
 ## Thread ID
 It would be convenient to have API that would return a unique ID for a thread. It could be the same ID as the ID of the underlying `std::thread` object, however, when user re-starts the thread a new `std::thread` object is created with a new ID but the `base::thread` object, from the user perspective, is still the same object so its ID should not change, right?
 
+## Interrupt-able threads
+
+Introduce interruption points into the `base::thread`.
+
 # On threads and tasks
 
 ## lock-free queue
