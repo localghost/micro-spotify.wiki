@@ -64,7 +64,7 @@ The easiest way would be to pass to cancellation token the task object and on ca
 * `then()` is `task_handle` API
 
   Somehow less convenient. Might require additional synchronisation. Continuations could be set after the task has completed so (probably) `task_handle` should be responsible for posting the continuation to the message loop but that gives rise to a set of new problems, e.g. which message loop? `task_handle` would have to be coupled with `message_loop`, etc.
- **On the other hand, APIs such as `wait_for_any()` or `wait_for_all()` would have to take `task_handle` (and probably return one) so it might be confusing if they operate on a `task_handle` but `then()` is an API of a `task`** 
+ **On the other hand, APIs such as `wait_for_any()` or `wait_for_all()` would have to take `task_handle` (and probably return one) so it might be confusing if they operate on a `task_handle` but `then()` is an API of a `task`** But, `wait*()` and `then()` implement different concurrency models. The first one represents fork-join model and the latter one continuations, so maybe it is ok that they are separate.
 
 ## Things to reconsider
 * What if user passes task and its continuation manually to different threads?
