@@ -7,4 +7,4 @@ Ideas on how to support timed tasks:
 
 # Distributes tasks scheduling
 
-TODO
+TODO (issue #59)
