@@ -10,3 +10,7 @@ What should happen if a task is added to a not running message loop?
 * Exception should be thrown
 * The task should be ignored silently
 * The task should be added and executed according to the schedule _(current approach)_
+
+# Task stealing
+
+It should allow task stealing.
